@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MBTI Explorer — Quick Personality Type Quiz</title>
+  <meta name="description" content="A simple, modern MBTI-style quiz website that estimates your 4-letter type and explains what it means." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">◆</div>
+        <div>
+          <div class="brand__name">MBTI Explorer</div>
+          <div class="brand__tag">Quick type quiz • clean explanations • shareable result</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#quiz" class="nav__link">Quiz</a>
+        <a href="#types" class="nav__link">Type Library</a>
+        <a href="#about" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1>Discover your <span class="gradient">MBTI-style</span> type in ~3 minutes.</h1>
+          <p class="lead">
+            Answer 20 short questions. We score four dimensions (E/I, S/N, T/F, J/P) and estimate a 4‑letter type.
+          </p>
+          <div class="hero__cta">
+            <button class="btn btn--primary" id="startBtn">Start Quiz</button>
+            <button class="btn btn--ghost" id="resumeBtn" title="If you already took the quiz">View Last Result</button>
+          </div>
+          <div class="note">
+            <strong>Note:</strong> MBTI is a popular self‑report framework, not a clinical diagnosis.
+            Use this for reflection and communication—not as a strict label.
+          </div>
+        </div>
+
+        <div class="hero__card" aria-label="Preview card">
+          <div class="hero__cardTop">
+            <div class="pill">Progress</div>
+            <div class="pill pill--muted">20 questions</div>
+          </div>
+          <div class="progress">
+            <div class="progress__bar" id="previewBar" style="width: 45%"></div>
+          </div>
+          <div class="hero__mock">
+            <div class="qtitle">Sample question</div>
+            <div class="qtext">At a party, I usually…</div>
+            <div class="opt">A) Talk with many people</div>
+            <div class="opt">B) Stick with a few close friends</div>
+            <div class="hero__mini">
+              <div class="miniTag">E/I</div>
+              <div class="miniTag">S/N</div>
+              <div class="miniTag">T/F</div>
+              <div class="miniTag">J/P</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="quiz">
+      <div class="container">
+        <div class="panel__header">
+          <h2>Quiz</h2>
+          <div class="panel__tools">
+            <div class="small" id="counter">—</div>
+            <button class="btn btn--tiny btn--ghost" id="restartBtn">Restart</button>
+          </div>
+        </div>
+
+        <div class="progress progress--big" aria-label="Quiz progress">
+          <div class="progress__bar" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="card" id="quizCard" hidden>
+          <div class="card__meta">
+            <div class="badge" id="dimensionBadge">—</div>
+            <div class="small" id="dimensionHint">—</div>
+          </div>
+
+          <div class="question" id="questionText">—</div>
+
+          <div class="choices" role="group" aria-label="Answer choices">
+            <button class="choice" id="choiceA"></button>
+            <button class="choice" id="choiceB"></button>
+          </div>
+
+          <div class="card__footer">
+            <button class="btn btn--ghost" id="backBtn">Back</button>
+            <div class="small" id="saveHint">Your answers are saved locally in your browser.</div>
+          </div>
+        </div>
+
+        <div class="card" id="resultCard" hidden>
+          <div class="result__top">
+            <div>
+              <div class="small">Your estimated type</div>
+              <div class="type" id="typeCode">—</div>
+              <div class="typeName" id="typeName">—</div>
+            </div>
+            <div class="result__actions">
+              <button class="btn btn--primary" id="copyLinkBtn">Copy Share Link</button>
+              <button class="btn btn--ghost" id="retakeBtn">Retake</button>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="tile">
+              <h3>Type summary</h3>
+              <p id="typeSummary">—</p>
+            </div>
+            <div class="tile">
+              <h3>Your dimension scores</h3>
+              <div class="bars" id="scoreBars"></div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h3>Reflection prompts</h3>
+            <ul class="bullets" id="prompts"></ul>
+          </div>
+
+          <div class="note">
+            If you want, you can share your result URL for class demo (it only includes the type code).
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel" id="types">
+      <div class="container">
+        <div class="panel__header">
+          <h2>Type Library</h2>
+          <div class="small">Select a type to see a quick explanation.</div>
+        </div>
+
+        <div class="typeLookup">
+          <label class="small" for="typeSelect">Choose a type</label>
+          <div class="typeLookup__row">
+            <select id="typeSelect" class="select"></select>
+            <button class="btn btn--ghost" id="openTypeBtn">Open</button>
+          </div>
+        </div>
+
+        <div class="card" id="typeCard">
+          <div class="result__top">
+            <div>
+              <div class="small" id="libraryLabel">Type</div>
+              <div class="type" id="libTypeCode">—</div>
+              <div class="typeName" id="libTypeName">—</div>
+            </div>
+            <div class="pill pill--muted">16 types</div>
+          </div>
+          <p id="libTypeSummary" class="lead">—</p>
+          <div class="grid2">
+            <div class="tile">
+              <h3>Common strengths</h3>
+              <ul class="bullets" id="libStrengths"></ul>
+            </div>
+            <div class="tile">
+              <h3>Growth edges</h3>
+              <ul class="bullets" id="libGrowth"></ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel" id="about">
+      <div class="container">
+        <div class="panel__header">
+          <h2>About this project</h2>
+          <div class="small">Designed for a class poster + simple webpage deliverable.</div>
+        </div>
+
+        <div class="grid2">
+          <div class="tile">
+            <h3>Motivation</h3>
+            <p>
+              People love quick personality frameworks, but most sites are cluttered.
+              This project focuses on <strong>clear UI</strong>, <strong>simple scoring</strong>, and <strong>shareable results</strong>.
+            </p>
+          </div>
+          <div class="tile">
+            <h3>Method</h3>
+            <p>
+              20 two-choice questions map to four MBTI dimensions.
+              A lightweight script computes dimension scores and outputs a 4‑letter type.
+            </p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h3></h3>
+          <ol class="bullets">
+            <li></li>
+            <li></li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="small">© <span id="year"></span> MBTI Explorer • Built with HTML/CSS/JS</div>
+      <a class="nav__link" href="#">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
